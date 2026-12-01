@@ -1,0 +1,344 @@
+<title>나는 어떤 열 실험 준비물과 닮았을까</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: 태블릿 한 화면 — 가운데 큰 카드 하나에 소개 → 질문 12개 → 결과가 차례로 바뀜 */
+:root{
+  --paper:#EEF3F8;      /* 철판 같은 옅은 청회색 바탕 */
+  --panel:#FFFFFF;
+  --ink:#1D2B3F;        /* 남색 글자 */
+  --muted:#5B6B80;
+  --copper:#C4622D;     /* 에나멜선 구리색 */
+  --copper-soft:#F6E2D4;
+  --steel:#2F5D8A;
+  --steel-soft:#DCE7F3;
+  --good:#1F8A5B;
+  --good-soft:#DDF3E8;
+  --bad:#C23B3B;
+  --bad-soft:#FBE3E3;
+  --line:#C9D5E3;
+  --display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121A25;--panel:#1B2635;--ink:#E8EEF6;--muted:#A3B1C4;--copper:#E58A55;--copper-soft:#3A2618;
+  --steel:#7FB0E0;--steel-soft:#1F3248;--good:#4CC58C;--good-soft:#173528;--bad:#F07575;--bad-soft:#3B1C1C;--line:#2E3E53;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121A25;--panel:#1B2635;--ink:#E8EEF6;--muted:#A3B1C4;--copper:#E58A55;--copper-soft:#3A2618;
+  --steel:#7FB0E0;--steel-soft:#1F3248;--good:#4CC58C;--good-soft:#173528;--bad:#F07575;--bad-soft:#3B1C1C;--line:#2E3E53;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1000px;margin:0 auto}
+/* 선생님 확인 + 보상 활동 */
+.extra{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
+.extra h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,52px);margin:0;text-wrap:balance}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(560px,100%)}
+.yn button{font-family:var(--display);font-size:clamp(30px,5vw,46px);border-radius:18px;padding:22px;cursor:pointer;border:3px solid var(--line);background:var(--paper);color:var(--ink)}
+.yn .yes{border-color:var(--steel);color:var(--steel)} .yn .no{border-color:var(--bad);color:var(--bad)}
+.pe{font-family:var(--display);color:var(--copper);font-size:20px}
+.plead{font-size:21px;line-height:1.65;margin:0;max-width:40em;word-break:keep-all}
+.items{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;width:100%}
+.item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--muted);font-family:var(--display)}
+.item svg{width:100%;max-width:70px;aspect-ratio:1;background:var(--paper);border-radius:14px;padding:6px}
+@media (max-width:640px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pbar{width:100%;height:12px;background:var(--steel-soft);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--copper);border-radius:99px;transition:width .3s}
+.pcount{font-family:var(--display);color:var(--muted);font-size:20px}
+.pq{font-family:var(--display);font-size:clamp(26px,3.8vw,40px);line-height:1.4;margin:0;text-wrap:balance;word-break:keep-all}
+.pch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.pch button{font-family:var(--display);font-size:clamp(20px,2.8vw,28px);line-height:1.4;border-radius:18px;padding:24px 18px;cursor:pointer;
+  border:3px solid var(--line);background:var(--paper);color:var(--ink);word-break:keep-all}
+.pch button:hover{border-color:var(--copper)}
+.pch button b{display:block;font-weight:400;color:var(--copper);font-size:.8em;margin-bottom:6px}
+@media (max-width:560px){.pch{grid-template-columns:1fr}}
+.linkbtn{font-family:var(--body);font-size:16px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.result{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;text-align:left;width:100%;max-width:820px}
+.result .ricon svg{width:100%;background:var(--copper-soft);border-radius:28px;padding:18px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.rname{font-family:var(--display);font-size:clamp(40px,6vw,64px);margin:4px 0 10px;line-height:1.05;color:var(--copper)}
+.rdesc{font-size:22px;line-height:1.7;margin:0 0 14px;word-break:keep-all}
+.rjob{font-size:18px;line-height:1.6;margin:0;background:var(--steel-soft);color:var(--ink);border-radius:14px;padding:12px 16px;word-break:keep-all}
+.rjob b{font-family:var(--display);font-weight:400;color:var(--steel)}
+@media (max-width:640px){.result{grid-template-columns:1fr;text-align:center}.result .ricon{max-width:180px;margin:0 auto}}
+
+/* 문제 */
+.qcard{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:22px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--display);background:var(--steel);color:var(--panel);border-radius:12px;padding:6px 14px;font-size:22px}
+.qtype{font-family:var(--display);color:var(--muted);font-size:18px}
+.qtext{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.45;margin:0;text-wrap:balance;word-break:keep-all}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opts.ox{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:16px;
+  padding:18px 16px;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .12s, border-color .12s;word-break:keep-all}
+.opt:hover{border-color:var(--steel);transform:translateY(-2px)}
+.opt .k{flex:none;width:40px;height:40px;border-radius:50%;background:var(--steel-soft);color:var(--steel);display:grid;place-items:center;font-size:22px}
+.opts.ox .opt{justify-content:center;font-size:clamp(60px,9vw,110px);padding:10px;line-height:1}
+.opts.ox .opt.o{color:var(--steel)} .opts.ox .opt.x{color:var(--bad)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);animation:shake .4s}
+.opt[disabled]{cursor:default;opacity:.55;transform:none}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.feedback{font-size:20px;line-height:1.6;border-radius:14px;padding:14px 18px;background:var(--bad-soft);color:var(--ink);border-left:6px solid var(--bad)}
+.feedback b{font-family:var(--display);font-weight:400;color:var(--bad)}
+.feedback.ok{background:var(--good-soft);border-left-color:var(--good);font-size:22px}
+.feedback.ok b{color:var(--good);font-size:26px}
+#fb{display:flex;flex-direction:column;gap:14px}
+.opt.right{background:var(--good-soft);border-color:var(--good);opacity:1}
+.cardbtn{align-self:center;font-family:var(--display);font-size:clamp(24px,3vw,32px);background:var(--copper);color:#fff;border:0;border-radius:16px;
+  padding:16px 34px;cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* 예시 카드 */
+.overlay{position:fixed;inset:0;background:rgba(10,18,30,.6);display:flex;align-items:center;justify-content:center;z-index:20;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.excard{background:var(--panel);border-radius:24px;max-width:860px;width:100%;max-height:100%;overflow:auto;border:4px solid var(--copper);
+  display:grid;grid-template-columns:1.05fr 1fr;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.exphoto{background:#fff;display:flex;align-items:center;justify-content:center;padding:18px;min-height:260px;border-right:2px solid var(--copper-soft)}
+.exphoto img,.exphoto svg{max-height:340px;width:100%;object-fit:contain;border-radius:10px}
+.exbody{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.exnum{font-family:var(--display);color:var(--copper);font-size:20px}
+.exname{font-family:var(--display);font-size:clamp(32px,4.4vw,48px);margin:0;line-height:1.1}
+.exlabel{font-family:var(--display);font-size:17px;color:var(--muted);margin-bottom:4px}
+.exuse{font-size:22px;line-height:1.6;margin:0;word-break:keep-all}
+.prop{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:20px;background:var(--steel-soft);color:var(--steel);border-radius:12px;padding:8px 14px}
+.propnote{font-size:18px;line-height:1.55;color:var(--muted);margin:6px 0 0;word-break:keep-all}
+.exbtn{margin-top:auto;font-family:var(--display);font-size:24px;background:var(--copper);color:#fff;border:0;border-radius:14px;padding:14px;cursor:pointer}
+.yay{font-family:var(--display);color:var(--good);font-size:22px}
+@media (max-width:700px){.excard{grid-template-columns:1fr}.exphoto{border-right:0;border-bottom:2px solid var(--copper-soft);min-height:200px}}
+
+.done{background:var(--panel);border:2px solid var(--copper);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.done h2{font-family:var(--display);font-weight:400;font-size:36px;margin:0}
+.done p{margin:0;font-size:20px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-size:20px;border-radius:12px;padding:10px 18px;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.main{background:var(--steel);border-color:var(--steel);color:var(--panel)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:15px}
+footer button{font-family:var(--body);font-size:15px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-size:20px;border-radius:12px;padding:10px 18px;cursor:pointer;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.main{background:var(--steel);border-color:var(--steel);color:var(--panel)}
+.cardbtn{align-self:center;font-family:var(--display);font-size:clamp(24px,3vw,32px);background:var(--copper);color:#fff;border:0;border-radius:16px;
+  padding:16px 34px;cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== 한 화면 맞춤 ===== */
+html,body{height:100%}
+body{margin:0;padding-block:max(8px,1.2dvh)}
+body>.wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+/* 선생님 확인 · 보상 활동 */
+#extraView{max-height:100%;overflow:auto;padding:clamp(14px,3dvh,44px);gap:clamp(8px,2dvh,22px)}
+.extra h2{font-size:clamp(22px,min(5vw,6dvh),52px)}
+.pe{font-size:clamp(13px,2.2dvh,20px)}
+.plead{font-size:clamp(13px,min(2.2vw,2.6dvh),21px)}
+.items{gap:clamp(4px,1dvh,10px)}
+.item svg{max-width:min(70px,7.4dvh)}
+.item{font-size:clamp(9px,1.5dvh,14px)}
+.pcount{font-size:clamp(13px,2.2dvh,20px)}
+.pq{font-size:clamp(19px,min(3.8vw,5dvh),40px)}
+.pch button{padding:clamp(10px,3dvh,24px) 14px;font-size:clamp(15px,min(2.8vw,3.4dvh),28px)}
+.result .ricon svg{max-height:30dvh}
+.rname{font-size:clamp(26px,min(6vw,7dvh),64px)}
+.rdesc{font-size:clamp(14px,min(2.2vw,2.6dvh),22px)}
+.rjob{font-size:clamp(12px,2.2dvh,18px)}
+.yn button{font-size:clamp(22px,6dvh,46px);padding:clamp(10px,3dvh,22px)}
+.btn{font-size:clamp(15px,2.4dvh,20px)}
+/* ===== 큰 글씨 · 한 화면 (태블릿 기준) ===== */
+body>.wrap{max-width:1500px}
+#extraView{height:100%;max-height:none;justify-content:center;padding:clamp(14px,3.4dvh,48px) clamp(14px,3.4vw,56px);gap:clamp(10px,2.6dvh,30px);border-width:3px;border-radius:clamp(14px,2.4dvh,28px)}
+.pe{font-size:clamp(15px,min(2.4vw,2.8dvh),28px)}
+.extra h2{font-size:clamp(28px,min(6.4vw,7.6dvh),80px);line-height:1.1}
+.plead{font-size:clamp(16px,min(2.9vw,3.3dvh),34px);line-height:1.55;max-width:none}
+.items{grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,1.4dvh,16px)}
+.item{font-size:clamp(12px,min(1.75vw,2.2dvh),22px);gap:6px;line-height:1.2;word-break:keep-all}
+.item svg{max-width:min(120px,10.5dvh);padding:8px}
+.cardbtn{font-size:clamp(22px,min(4vw,5dvh),46px);padding:.35em 1.4em}
+.pcount{font-size:clamp(18px,min(3vw,3.6dvh),36px)}
+.pbar{height:clamp(10px,1.6dvh,18px)}
+.pq{font-size:clamp(26px,min(6vw,7.4dvh),74px);line-height:1.3}
+.pch{gap:clamp(10px,2.4dvh,24px)}
+.pch button{font-size:clamp(19px,min(3.8vw,4.6dvh),46px);padding:clamp(14px,4.4dvh,48px) clamp(12px,2vw,26px);border-width:4px;border-radius:clamp(14px,2.4dvh,26px);line-height:1.35}
+.pch button b{font-size:.75em;margin-bottom:.3em}
+.linkbtn{font-size:clamp(15px,min(2.2vw,2.6dvh),24px)}
+.result{max-width:none;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:clamp(16px,3vw,44px)}
+.result .ricon svg{max-height:40dvh;padding:clamp(10px,2dvh,24px)}
+.rname{font-size:clamp(34px,min(8vw,10dvh),110px);margin:0 0 .25em}
+.rdesc{font-size:clamp(17px,min(3.1vw,3.8dvh),38px);line-height:1.6;margin-bottom:.6em}
+.rjob{font-size:clamp(15px,min(2.5vw,3dvh),30px);line-height:1.55;padding:.6em .9em}
+.btn{font-size:clamp(18px,min(3vw,3.6dvh),36px);padding:.4em 1.2em;border-radius:14px}
+@media (max-width:640px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}.item svg{max-width:min(80px,8dvh)}
+  .result{grid-template-columns:1fr}.result .ricon{max-width:min(200px,26dvh);margin:0 auto}.result .ricon svg{max-height:24dvh}}
+@media (max-width:640px){.items{gap:4px}.item svg{max-width:min(64px,6.4dvh);padding:5px}.item{font-size:clamp(10px,1.7dvh,14px)}.plead{font-size:clamp(14px,2.4dvh,20px)}}
+@media (max-height:480px){.item svg{max-width:min(56px,9dvh);padding:4px}.item{font-size:11px}.extra h2{font-size:clamp(22px,7dvh,40px)}.plead{font-size:14px}.pe{font-size:13px}}
+/* ===== 화면 높이에 맞춰 더 크게 (가로로 넓은 화면 포함) ===== */
+.pe{font-size:clamp(16px,min(3.6vw,5.2dvh),48px)}
+.extra h2{font-size:clamp(28px,min(6.8vw,10dvh),96px)}
+.plead{font-size:clamp(16px,min(3vw,4.2dvh),38px)}
+.item{font-size:clamp(12px,min(1.8vw,2.6dvh),24px)}
+.item svg{max-width:min(140px,12.5dvh)}
+.cardbtn{font-size:clamp(22px,min(4.2vw,6.4dvh),56px)}
+.pcount{font-size:clamp(18px,min(3.4vw,5dvh),44px)}
+.pq{font-size:clamp(26px,min(6.2vw,10dvh),96px)}
+.pch button{font-size:clamp(19px,min(4vw,6.4dvh),60px);padding:clamp(14px,5dvh,56px) clamp(12px,2vw,26px)}
+.linkbtn{font-size:clamp(15px,min(2.4vw,3.6dvh),30px)}
+.result{grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+.result .ricon svg{max-height:52dvh}
+.rname{font-size:clamp(34px,min(9vw,15dvh),150px)}
+.rdesc{font-size:clamp(17px,min(3.3vw,5.4dvh),48px)}
+.rjob{font-size:clamp(15px,min(2.6vw,4.2dvh),38px)}
+.btn{font-size:clamp(18px,min(3.4vw,5.6dvh),50px)}
+@media (max-width:640px){.pe{font-size:clamp(14px,2.6dvh,22px)}.rname{font-size:clamp(28px,6dvh,48px)}.rdesc{font-size:clamp(14px,2.6dvh,20px)}.rjob{font-size:clamp(12px,2.2dvh,17px)}.btn{font-size:clamp(16px,3dvh,24px)}
+ .item svg{max-width:min(64px,6.4dvh)}.item{font-size:clamp(10px,1.7dvh,14px)}.plead{font-size:clamp(14px,2.4dvh,20px)}.extra h2{font-size:clamp(24px,4.6dvh,40px)}}
+@media (max-height:480px){.item svg{max-width:min(56px,9dvh)}.item{font-size:11px}.extra h2{font-size:clamp(22px,7dvh,40px)}.plead{font-size:14px}.pe{font-size:13px}}
+#extraView .extra h2,.extra h2{font-size:clamp(28px,min(6.4vw,8.6dvh),90px)}
+.plead{font-size:clamp(16px,min(2.8vw,3.6dvh),36px)}
+.item svg{max-width:min(130px,10dvh)}
+.item{font-size:clamp(12px,min(1.7vw,2.3dvh),22px)}
+@media (max-width:640px){.item svg{max-width:min(64px,6.4dvh)}.item{font-size:clamp(10px,1.7dvh,14px)}.plead{font-size:clamp(14px,2.4dvh,20px)}.extra h2{font-size:clamp(24px,4.6dvh,40px)}}
+@media (max-height:480px){.item svg{max-width:min(56px,9dvh)}.item{font-size:11px}.extra h2{font-size:clamp(22px,7dvh,40px)}.plead{font-size:14px}}
+body>.wrap{max-width:none}
+.rpe{font-size:clamp(18px,min(4.6vw,7.4dvh),72px)}
+.rname{font-size:clamp(34px,min(9.5vw,16dvh),170px)}
+.rdesc{font-size:clamp(17px,min(3.4vw,6dvh),54px)}
+.rjob{font-size:clamp(15px,min(2.7vw,4.6dvh),42px)}
+.btn{font-size:clamp(18px,min(3.6vw,6dvh),56px)}
+@media (max-width:640px){.rpe{font-size:clamp(16px,3.2dvh,26px)}.rname{font-size:clamp(28px,6dvh,48px)}.rdesc{font-size:clamp(14px,2.6dvh,20px)}.rjob{font-size:clamp(12px,2.2dvh,17px)}.btn{font-size:clamp(16px,3dvh,24px)}}
+@media (max-height:480px){.rpe{font-size:14px}.rname{font-size:clamp(24px,9dvh,40px)}.rdesc{font-size:14px}.rjob{font-size:12px}.btn{font-size:16px}.result .ricon svg{max-height:40dvh}}
+/* ===== 여백 다시 ===== */
+body{padding:clamp(10px,4dvh,48px) max(16px,4vw) !important}
+body>.wrap{max-width:min(1320px,100%);margin:0 auto}
+#extraView{padding:clamp(16px,5dvh,64px) clamp(16px,5vw,80px);gap:clamp(10px,2.6dvh,30px)}
+.result{max-width:1100px;margin:0 auto}
+@media (max-width:640px){body{padding:10px 12px !important}#extraView{padding:16px 14px}}
+@media (max-height:480px){body{padding:8px 16px !important}#extraView{padding:12px 20px}}
+/* 여백에 맞춘 글씨 비율 */
+.pe{font-size:clamp(15px,min(3.2vw,4.4dvh),42px)}
+.extra h2{font-size:clamp(26px,min(5.6vw,7.4dvh),80px)}
+.plead{font-size:clamp(15px,min(2.5vw,3.2dvh),32px)}
+.item svg{max-width:min(118px,8.6dvh)}
+.item{font-size:clamp(11px,min(1.5vw,2dvh),20px)}
+.cardbtn{font-size:clamp(20px,min(3.6vw,5.4dvh),48px)}
+.pcount{font-size:clamp(16px,min(3vw,4.2dvh),38px)}
+.pq{font-size:clamp(24px,min(5.4vw,8.6dvh),84px)}
+.pch button{font-size:clamp(18px,min(3.5vw,5.4dvh),52px);padding:clamp(12px,4dvh,48px) clamp(12px,2vw,26px)}
+.linkbtn{font-size:clamp(14px,min(2.1vw,3dvh),26px)}
+.result .ricon svg{max-height:42dvh}
+.rpe{font-size:clamp(17px,min(4vw,6dvh),62px)}
+.rname{font-size:clamp(30px,min(8vw,12.6dvh),140px)}
+.rdesc{font-size:clamp(16px,min(2.9vw,4.8dvh),46px)}
+.rjob{font-size:clamp(14px,min(2.3vw,3.6dvh),36px)}
+.btn{font-size:clamp(17px,min(3.1vw,4.8dvh),48px)}
+@media (max-width:640px){.pe,.rpe{font-size:clamp(14px,2.8dvh,22px)}.rname{font-size:clamp(26px,5.4dvh,44px)}.rdesc{font-size:clamp(14px,2.5dvh,19px)}.rjob{font-size:clamp(12px,2.1dvh,16px)}.btn{font-size:clamp(15px,2.8dvh,22px)}
+ .item svg{max-width:min(60px,6dvh)}.item{font-size:clamp(10px,1.6dvh,13px)}.plead{font-size:clamp(13px,2.3dvh,19px)}.extra h2{font-size:clamp(22px,4.4dvh,38px)}.pq{font-size:clamp(22px,4.4dvh,36px)}.pch button{font-size:clamp(16px,3dvh,24px)}}
+@media (max-height:480px){.item svg{max-width:min(50px,8dvh)}.item{font-size:10px}.extra h2{font-size:clamp(20px,6.4dvh,36px)}.plead{font-size:13px}.pe,.rpe{font-size:13px}.rname{font-size:clamp(22px,8dvh,36px)}.rdesc{font-size:13px}.rjob{font-size:12px}.btn{font-size:15px}.pq{font-size:clamp(18px,6dvh,30px)}.pch button{font-size:15px;padding:10px}}
+</style>
+<div class="wrap"><section id="extraView" class="extra" aria-live="polite"></section></div>
+<script>
+const $ = s=>document.querySelector(s);
+function showExtra(html){ const x=$("#extraView"); x.innerHTML=html; window.scrollTo({top:0}); }
+const IC={
+ alcohol:`<rect x="52" y="10" width="16" height="84" rx="8" fill="#F2F5F9" stroke="#6B7A8F" stroke-width="3"/><circle cx="60" cy="98" r="14" fill="#E05555" stroke="#6B7A8F" stroke-width="3"/><rect x="57" y="44" width="6" height="56" fill="#E05555"/><path d="M70 26h8M70 38h6M70 50h8M70 62h6M70 74h8" stroke="#6B7A8F" stroke-width="3"/>`,
+ gloves:`<path d="M30 104 V52 q0-8 7-8 q7 0 7 8 V34 q0-8 7-8 q7 0 7 8 V30 q0-8 7-8 q7 0 7 8 V38 q0-8 7-8 q7 0 7 8 V70 l8-12 q6-8 12-3 q5 5 0 12 L82 104 Z" fill="#3D9BE9" stroke="#2F5D8A" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="96" width="58" height="16" rx="4" fill="#2F5D8A"/>`,
+ thermal:`<rect x="14" y="30" width="92" height="66" rx="12" fill="#2E3E53"/><rect x="24" y="40" width="58" height="46" rx="6" fill="#2F5D8A"/><circle cx="53" cy="63" r="18" fill="#E5B53A"/><circle cx="53" cy="63" r="10" fill="#E05555"/><circle cx="53" cy="63" r="4" fill="#FFF3C4"/><circle cx="94" cy="50" r="6" fill="#9AA9BC"/><rect x="40" y="96" width="26" height="16" rx="4" fill="#4A5A70"/>`,
+ stand:`<rect x="20" y="100" width="80" height="12" rx="4" fill="#5B6B80"/><rect x="40" y="12" width="8" height="90" fill="#9AA9BC"/><rect x="44" y="40" width="44" height="10" rx="3" fill="#6B7A8F"/><path d="M86 34 l14 6 v20 l-14 6" fill="none" stroke="#6B7A8F" stroke-width="6" stroke-linejoin="round"/>`,
+ probe:`<rect x="18" y="20" width="44" height="70" rx="10" fill="#1FB5A6"/><rect x="26" y="30" width="28" height="22" rx="4" fill="#E3F7F4"/><text x="40" y="47" font-size="13" text-anchor="middle" fill="#2E3E53" font-family="sans-serif" font-weight="700">20.5</text><circle cx="40" cy="70" r="7" fill="#E3F7F4"/><path d="M62 70 Q80 70 84 86 L104 112" stroke="#9AA9BC" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ sticker:`<rect x="10" y="40" width="100" height="40" rx="8" fill="#F2F5F9" stroke="#9AA9BC" stroke-width="3"/><rect x="18" y="48" width="18" height="24" rx="3" fill="#E05555"/><rect x="40" y="48" width="18" height="24" rx="3" fill="#F28A3B"/><rect x="62" y="48" width="18" height="24" rx="3" fill="#E5B53A"/><rect x="84" y="48" width="18" height="24" rx="3" fill="#3D9BE9"/>`,
+ bottle:`<rect x="44" y="12" width="32" height="14" rx="5" fill="#2E3E53"/><rect x="36" y="26" width="48" height="84" rx="14" fill="#B9C4D2" stroke="#6B7A8F" stroke-width="3"/><rect x="44" y="34" width="8" height="64" rx="4" fill="#FFFFFF" opacity=".7"/><path d="M92 40 q-6-8 0-16 q6-8 0-16" fill="none" stroke="#E58A55" stroke-width="4" stroke-linecap="round"/>`,
+ board:`<rect x="18" y="22" width="84" height="76" rx="4" fill="#22262C"/><path d="M60 4 v10 M30 10 l6 8 M90 10 l-6 8" stroke="#E5B53A" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="0" fill="#E5B53A"/><rect x="26" y="30" width="20" height="10" rx="2" fill="#3A3F47"/>`,
+ timer:`<circle cx="60" cy="66" r="40" fill="#F2F5F9" stroke="#2E3E53" stroke-width="6"/><rect x="52" y="12" width="16" height="12" rx="3" fill="#2E3E53"/><path d="M60 66 V38" stroke="#E05555" stroke-width="5" stroke-linecap="round"/><path d="M60 66 L80 74" stroke="#2E3E53" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="66" r="5" fill="#2E3E53"/>`,
+ copper:`<rect x="10" y="50" width="100" height="18" rx="4" fill="#D98C4A" stroke="#A85F26" stroke-width="3"/><path d="M18 56 h60" stroke="#F6C08F" stroke-width="4" stroke-linecap="round"/><path d="M16 94 q6-10 0-20 M28 96 q6-10 0-20" fill="none" stroke="#E05555" stroke-width="4" stroke-linecap="round"/>`,
+ heatlamp:`<path d="M30 20 h60 l-12 40 h-36 z" fill="#5B6B80"/><circle cx="60" cy="66" r="18" fill="#FFB347" stroke="#E5862E" stroke-width="3"/><path d="M60 92 v16 M36 86 l-10 12 M84 86 l10 12" stroke="#E5862E" stroke-width="5" stroke-linecap="round"/>`,
+ lighter:`<rect x="14" y="66" width="56" height="22" rx="8" fill="#E05555"/><rect x="66" y="72" width="40" height="10" rx="3" fill="#9AA9BC"/><path d="M110 76 q-8-10 0-20 q8 10 0 20 z" fill="#F28A3B"/><rect x="30" y="86" width="16" height="12" rx="3" fill="#2E3E53"/>`,
+ infrared:`<path d="M20 40 h56 a10 10 0 0 1 10 10 v12 a10 10 0 0 1 -10 10 h-20 l-8 40 h-18 l4 -40 h-14 a10 10 0 0 1 -10 -10 v-12 a10 10 0 0 1 10 -10 z" fill="#3D9BE9" stroke="#2F5D8A" stroke-width="3"/><rect x="26" y="48" width="30" height="14" rx="3" fill="#E3F7F4"/><path d="M86 56 L114 50 M86 56 L114 62" stroke="#E05555" stroke-width="3"/>`,
+ candle:`<rect x="44" y="50" width="32" height="60" rx="4" fill="#F7F0E1" stroke="#D9C8A5" stroke-width="3"/><path d="M60 50 v-8" stroke="#2E3E53" stroke-width="3"/><path d="M60 42 q-12-14 0-32 q12 18 0 32 z" fill="#F28A3B"/><path d="M60 40 q-5-7 0-16 q5 9 0 16 z" fill="#FFE27A"/>`,
+ ink:`<path d="M30 30 h60 v64 a8 8 0 0 1 -8 8 h-44 a8 8 0 0 1 -8 -8 z" fill="#E3F2FD" stroke="#6B7A8F" stroke-width="3"/><path d="M34 70 h52 v24 a6 6 0 0 1 -6 6 h-40 a6 6 0 0 1 -6 -6 z" fill="#9FC9E8"/><path d="M52 92 q-10-16 6-26 q14-8 6-24" fill="none" stroke="#2F5D8A" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="38" r="6" fill="#2F5D8A"/>`,
+ can:`<rect x="34" y="22" width="52" height="84" rx="8" fill="#C9D3DE" stroke="#8A97A8" stroke-width="3"/><ellipse cx="60" cy="24" rx="26" ry="6" fill="#E6ECF3" stroke="#8A97A8" stroke-width="3"/><rect x="42" y="40" width="8" height="54" rx="4" fill="#FFFFFF" opacity=".75"/>`
+};
+const icon=k=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${IC[k]}</svg>`;
+const ITEMS={
+ ISTJ:{k:"alcohol",n:"알코올 온도계",d:"언제나 정확하고 꼼꼼한 친구예요. 규칙과 약속을 잘 지키고, 맡은 일은 끝까지 책임져요.",j:"빨간색 액체 기둥의 높이로 온도를 알려 줘요. 눈높이를 맞춰 읽어야 해요."},
+ ISFJ:{k:"gloves",n:"안전 장갑",d:"뜨거운 것으로부터 친구를 지켜 주는 따뜻한 보호자예요. 친구가 필요한 것을 먼저 알아채고 조용히 챙겨 줘요.",j:"뜨거운 물이나 기구를 다룰 때 손을 보호해 줘요."},
+ INFJ:{k:"thermal",n:"열화상 사진기",d:"눈에 보이지 않는 마음까지 읽어 내는 생각 깊은 친구예요. 친구가 고민할 때 든든한 조언자가 되어 줘요.",j:"물체의 온도를 색깔로 보여 줘요."},
+ INTJ:{k:"stand",n:"집게 달린 스탠드",d:"흔들림 없이 중심을 잡는 계획가예요. 미리 계획을 세우고, 한번 정한 목표는 끝까지 해내요.",j:"구리판 같은 실험 기구를 단단히 붙잡아 고정해 줘요."},
+ ISTP:{k:"probe",n:"탐침 온도계",d:"말보다 행동으로 보여 주는 실력파예요. 궁금한 건 깊숙이 파고들어 직접 알아내요.",j:"탐침을 물체에 넣어 온도를 숫자로 정확하게 알려 줘요."},
+ ISFP:{k:"sticker",n:"열 변색 붙임딱지",d:"자기 마음을 색깔로 표현하는 감성 예술가예요. 마음이 따뜻하고 자기만의 멋이 있어요.",j:"온도가 높아지면 색깔이 변해서 열이 이동하는 모습을 보여 줘요."},
+ INFP:{k:"bottle",n:"보온병",d:"따뜻한 마음을 오래오래 간직하는 친구예요. 겉은 조용해도 속은 따뜻하고 상상력이 풍부해요.",j:"열의 이동을 막아 물의 온도를 오랫동안 유지해 줘요."},
+ INTP:{k:"board",n:"검은색 판",d:"조용히 지식을 쏙쏙 흡수하는 탐구가예요. '왜 그럴까?'를 끝까지 파고들어요.",j:"햇빛을 받으면 온도가 올라가서, 빛에 의해 열이 이동하는 것(복사)을 보여 줘요."},
+ ESTJ:{k:"timer",n:"초시계",d:"시간과 규칙을 칼같이 지키는 반장 스타일이에요. 모둠을 척척 이끌어 계획대로 일을 끝내요.",j:"1분마다 정확하게 시간을 재서 온도 변화를 측정하게 도와줘요."},
+ ESFJ:{k:"copper",n:"구리판",d:"받은 따뜻함을 옆 친구에게 계속 나눠 주는 친구예요. 모두가 사이좋게 지내도록 챙기는 걸 좋아해요.",j:"가열한 곳에서부터 구리판을 따라 열이 이동해요(전도)."},
+ ENFJ:{k:"heatlamp",n:"열 전구",d:"따뜻함을 멀리까지 비춰 주는 리더예요. 주변 친구들을 응원하고 힘을 북돋아 줘요.",j:"빛을 비춰서 빛이 닿는 곳을 따뜻하게 해 줘요(복사)."},
+ ENTJ:{k:"lighter",n:"점화기",d:"모든 일의 첫 불씨를 켜는 추진력 대장이에요. 할 일을 정하면 모두를 이끌고 끝까지 밀고 나가요.",j:"초에 불을 붙여 실험을 시작하게 해 줘요."},
+ ESTP:{k:"infrared",n:"적외선 온도계",d:"멀리서도 바로바로 반응하는 순발력 대장이에요. 무슨 일이든 먼저 해 보는 행동파예요.",j:"물체에 닿지 않고도 표면의 온도를 빠르게 재요."},
+ ESFP:{k:"candle",n:"초",d:"있는 곳마다 환하게 분위기를 밝히는 분위기 메이커예요. 친구들과 함께 웃는 시간을 가장 좋아해요.",j:"불꽃으로 구리판이나 물을 가열해 줘요."},
+ ENFP:{k:"ink",n:"파란색 잉크",d:"어디서든 자유롭게 퍼져 나가는 에너지 넘치는 친구예요. 호기심이 많고 누구와도 금방 친해져요.",j:"물속에서 움직이는 모습으로 액체에서 열이 이동하는 모습(대류)을 보여 줘요."},
+ ENTP:{k:"can",n:"알루미늄 캔",d:"열을 쉽게 주고받듯 의견을 활발히 주고받는 토론왕이에요. 새로운 아이디어를 떠올리는 걸 좋아해요.",j:"차가운 물을 담아 따뜻한 물과 열을 주고받는 실험에 쓰여요."}
+};
+const PORDER=["alcohol","probe","infrared","thermal","copper","sticker","stand","candle","lighter","gloves","can","timer","ink","board","heatlamp","bottle"];
+const PNAMES={alcohol:"알코올 온도계",probe:"탐침 온도계",infrared:"적외선 온도계",thermal:"열화상 사진기",copper:"구리판",sticker:"열 변색 붙임딱지",stand:"스탠드",candle:"초",lighter:"점화기",gloves:"안전 장갑",can:"알루미늄 캔",timer:"초시계",ink:"파란색 잉크",board:"검은색 판",heatlamp:"열 전구",bottle:"보온병"};
+
+const PQ=[
+ {a:"EI",q:"쉬는 시간에 나는?",A:"친구들과 왁자지껄 노는 게 좋아",B:"친한 친구 한둘과 조용히 있는 게 좋아"},
+ {a:"SN",q:"실험할 때 나는?",A:"실험 순서대로 꼼꼼하게 해",B:"결과를 상상하며 이것저것 해 봐"},
+ {a:"TF",q:"친구가 시험을 망쳐서 속상해해. 나는?",A:"\"다음엔 이렇게 해 봐!\" 방법을 알려 줘",B:"\"많이 속상했지?\" 먼저 위로해 줘"},
+ {a:"JP",q:"숙제는 언제 해?",A:"미리미리 끝내 놔",B:"마감 직전에 몰아서 해"},
+ {a:"EI",q:"모둠 발표를 할 때 나는?",A:"앞에 나가서 발표할래",B:"뒤에서 자료를 정리할래"},
+ {a:"SN",q:"선생님 설명을 들을 때 더 좋은 건?",A:"예시와 사실을 알려 줄 때",B:"\"왜 그럴까?\" 원리를 알려 줄 때"},
+ {a:"TF",q:"모둠에서 무언가를 정할 때 나는?",A:"가장 알맞은 방법을 고를래",B:"모두가 기분 좋은 방법을 고를래"},
+ {a:"JP",q:"현장 체험 학습 전날 나는?",A:"계획표를 짜 둬",B:"가서 그때그때 정해"},
+ {a:"EI",q:"주말에 힘을 충전하는 방법은?",A:"밖에서 친구들이랑 놀기",B:"집에서 푹 쉬기"},
+ {a:"SN",q:"그림을 그릴 때 나는?",A:"보이는 그대로 그려",B:"상상해서 새롭게 그려"},
+ {a:"TF",q:"더 듣고 싶은 칭찬은?",A:"\"정말 똑똑하다!\"",B:"\"정말 친절하다!\""},
+ {a:"JP",q:"내 책상 서랍은?",A:"칸칸이 정리되어 있어",B:"자유로워! 그래도 어디 있는지는 알아"}
+];
+let pAns=[];
+function pIntro(){
+  const order=PORDER, names=PNAMES;
+  showExtra(`<div class="pe">5학년 2학기 과학 · 3. 열과 우리 생활</div>
+    <h2>나는 어떤 준비물과 닮았을까?</h2>
+    <p class="plead">'열과 우리 생활' 단원에서 우리가 사용한 준비물들이에요.<br>질문 12개에 답하면, 이 중에서 <b>나와 꼭 닮은 준비물</b>이 무엇인지 알 수 있어요!</p>
+    <div class="items">${order.map(k=>`<div class="item">${icon(k)}<span>${names[k]}</span></div>`).join("")}</div>
+    <button class="cardbtn" id="pstart">시작하기</button>`);
+  $("#pstart").onclick=()=>{pAns=[];pQuestion();};
+}
+function pQuestion(){
+  const n=pAns.length, q=PQ[n];
+  showExtra(`<div class="pcount">${n+1} / ${PQ.length}</div>
+    <div class="pbar"><i style="width:${n/PQ.length*100}%"></i></div>
+    <p class="pq">${q.q}</p>
+    <div class="pch"><button id="pa"><b>A</b>${q.A}</button><button id="pb"><b>B</b>${q.B}</button></div>
+    ${n>0?`<button class="linkbtn" id="pprev">이전 질문으로</button>`:""}`);
+  const go=v=>{pAns.push(v); pAns.length<PQ.length?pQuestion():pResult();};
+  $("#pa").onclick=()=>go("A"); $("#pb").onclick=()=>go("B");
+  if(n>0) $("#pprev").onclick=()=>{pAns.pop();pQuestion();};
+}
+function pResult(){
+  let code="";
+  ["EI","SN","TF","JP"].forEach(ax=>{
+    const a=PQ.reduce((s,q,i)=>s+(q.a===ax&&pAns[i]==="A"?1:0),0);
+    code+= a>=2?ax[0]:ax[1];
+  });
+  const r=ITEMS[code];
+  showExtra(`<div class="pe rpe">나와 닮은 준비물은…</div>
+    <div class="result"><div class="ricon">${icon(r.k)}</div>
+      <div><h2 class="rname">${r.n}</h2><p class="rdesc">${r.d}</p><p class="rjob"><b>실험에서 하는 일</b> · ${r.j}</p></div></div>
+    <div class="row" style="justify-content:center"><button class="btn main" id="pagain">다시 하기</button></div>`);
+  confetti();
+  $("#pagain").onclick=()=>{pAns=[];pQuestion();};
+}
+function confetti(){
+  const cols=["#C4622D","#2F5D8A","#1F8A5B","#E5B53A","#E58A55"];
+  for(let k=0;k<40;k++){const s=document.createElement("div");s.className="confetti";
+    s.style.left=Math.random()*100+"vw";s.style.background=cols[k%5];s.style.animationDuration=(1.4+Math.random()*1.4)+"s";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3000);}
+}
+pIntro();
+</script>
